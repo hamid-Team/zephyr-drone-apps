@@ -103,6 +103,13 @@ directly.
   build as cloned. This is stated rather than papered over with a broken
   submodule.
 
+## Related
+
+The thesis these applications support is at
+[hamid-Team/FCSH](https://github.com/hamid-Team/FCSH): 322 pages, 41
+chapters, 6 appendices. Chapter 21 is the X-in-the-loop ladder this bench
+sits on, and Appendix D describes that repository's own structure.
+
 ## Licence
 
 Code is MIT. The `.tlog` recordings contain telemetry from this project's
