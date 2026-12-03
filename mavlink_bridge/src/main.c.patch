@@ -1,0 +1,26 @@
+--- a/src/main.c
++++ b/src/main.c
+@@ -1,9 +1,16 @@
+ #include "mavlink_bridge.h"
+ #include "motor.h"
+ #include "fc.h"
++#include <zephyr/drivers/uart.h>
+ 
+ void main(void) {
+-    /* your existing code to get UART device */
++    /* Console UART (used by printk) – kept as is */
++    const struct device *console_uart = DEVICE_DT_GET(DT_CHOSEN(zephyr_console));
++
++    /* MAVLink UART – use the one defined in the alias */
++    const struct device *mavlink_uart = DEVICE_DT_GET(DT_ALIAS(mavlink_uart));
++    if (!device_is_ready(mavlink_uart)) {
++        printk("MAVLink UART not ready!\n");
++        return;
++    }
+ 
+-    const struct device *uart_dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_console));
+-    mavlink_init(uart_dev);
++    mavlink_init(mavlink_uart);
+ 
+     /* Rest of your initialisation */
+ }

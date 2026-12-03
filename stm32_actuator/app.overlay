@@ -1,0 +1,33 @@
+/ {
+    chosen {
+        zephyr,console = &usart1;   // console on USART1 (ST-Link virtual COM)
+        zephyr,shell-uart = &usart1;
+    };
+};
+
+/* USART1 – console (debug output, connected to ST-Link) */
+&usart1 {
+    status = "okay";
+    current-speed = <115200>;
+    pinctrl-0 = <&usart1_tx_pa9 &usart1_rx_pa10>;
+    pinctrl-names = "default";
+};
+
+/* USART2 – MAVLink communication with Pixhawk (PA2/PA3) */
+&usart2 {
+    status = "okay";
+    current-speed = <115200>;
+    pinctrl-0 = <&usart2_tx_pa2 &usart2_rx_pa3>;
+    pinctrl-names = "default";
+};
+
+/* TIM3 – PWM outputs (PA6, PA7, PB0, PB1) */
+&timers3 {
+    status = "okay";
+    pwm3: pwm {
+        status = "okay";
+        pinctrl-0 = <&tim3_ch1_pa6 &tim3_ch2_pa7
+                     &tim3_ch3_pb0 &tim3_ch4_pb1>;
+        pinctrl-names = "default";
+    };
+};

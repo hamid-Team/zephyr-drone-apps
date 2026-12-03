@@ -1,0 +1,55 @@
+/ {
+    aliases {
+        mavlink-uart = &usart2;
+    };
+};
+
+/* ---- USART2: MAVLink communication with Pixhawk ---- */
+&usart2 {
+    status = "okay";
+    current-speed = <115200>;
+    pinctrl-0 = <&usart2_tx_pa2 &usart2_rx_pa3>;
+    pinctrl-names = "default";
+};
+
+/* ---- TIM3: PWM outputs for ESCs ---- */
+&timers3 {
+    status = "okay";
+    pwm3: pwm {
+        status = "okay";
+        pinctrl-0 = <&tim3_ch1_pa6 &tim3_ch2_pa7
+                     &tim3_ch3_pb0 &tim3_ch4_pb1>;
+        pinctrl-names = "default";
+        #pwm-cells = <3>;
+    };
+};
+
+/* ---- I2C1: BMS (INA219) on PB6 (SCL), PB7 (SDA) ---- */
+&i2c1 {
+    status = "okay";
+    pinctrl-0 = <&i2c1_scl_pb6 &i2c1_sda_pb7>;
+    pinctrl-names = "default";
+    clock-frequency = <100000>;   /* 100 kHz (standard mode) */
+};
+
+/* ---- Pinmux definitions (your existing ones are fine) ---- */
+&pinctrl {
+    usart2_tx_pa2: usart2_tx_pa2 {
+        pinmux = <STM32_PINMUX('A', 2, AF7)>;
+    };
+    usart2_rx_pa3: usart2_rx_pa3 {
+        pinmux = <STM32_PINMUX('A', 3, AF7)>;
+    };
+    tim3_ch1_pa6: tim3_ch1_pa6 {
+        pinmux = <STM32_PINMUX('A', 6, AF2)>;
+    };
+    tim3_ch2_pa7: tim3_ch2_pa7 {
+        pinmux = <STM32_PINMUX('A', 7, AF2)>;
+    };
+    tim3_ch3_pb0: tim3_ch3_pb0 {
+        pinmux = <STM32_PINMUX('B', 0, AF2)>;
+    };
+    tim3_ch4_pb1: tim3_ch4_pb1 {
+        pinmux = <STM32_PINMUX('B', 1, AF2)>;
+    };
+};
